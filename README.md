@@ -12,7 +12,6 @@
   <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT licence"/>
 </p>
 
-> Final-year project, B.E. Information Technology, Dwarkadas J. Sanghvi College of Engineering (DJSCE), Mumbai.
 > Author: **Nakul Dagade**
 
 ## 1. What is this?
