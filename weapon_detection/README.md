@@ -2,7 +2,7 @@
 
 **Goal:** find weapons (rifles, handguns, knives, wrapped or camouflaged weapons) in a surveillance image.
 
-![Weapon Detection example](sample_output/sample_1_weapons.jpg)
+![Weapon Detection example](sample_output/weapon_example.jpg)
 
 ## Input and output
 
