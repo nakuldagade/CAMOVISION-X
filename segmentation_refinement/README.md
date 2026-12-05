@@ -2,7 +2,7 @@
 
 **Goal:** turn every camouflaged-person *rectangle* into a pixel-level *silhouette*, and give each one a segmentation confidence.
 
-![Segmentation Refinement example](sample_output/sample_1_refined.jpg)
+![Segmentation Refinement example](sample_output/refinement_example.jpg)
 
 *Green box = camouflaged person, red = SINet-V2 mask, yellow box = weapon.*
 
