@@ -67,11 +67,3 @@ MoCH, Military Personnel and ACD1K only come with pixel masks, but YOLO needs bo
 finds the outer contours with `cv2.findContours`, drops any contour smaller than 50 pixels in area, and writes the
 bounding rectangle of each remaining contour as a class-1 box. Before training, boxes were drawn on sample images
 from every source and checked by eye.
-
-## Notes and known gaps
-
-* **camo_people version is TODO.** The version used for training is not recorded in the project files.
-  The download script takes the newest version and prints which one it was. Please pin it once you know.
-* The ACD1K Kaggle link says "mcs1k" in its name. The report and code call the 748-image set ACD1K.
-* The 85 / 15 split uses seed 42 but the original file order was not saved, so the counts match the report
-  while the individual validation images may differ.
