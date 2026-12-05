@@ -1,0 +1,17 @@
+{
+  "sample_1.jpg": {
+    "confirmed_people": 1,
+    "uncertain_people": 0,
+    "weapons": 1
+  },
+  "sample_2.jpg": {
+    "confirmed_people": 1,
+    "uncertain_people": 0,
+    "weapons": 0
+  },
+  "sample_3.jpg": {
+    "confirmed_people": 1,
+    "uncertain_people": 0,
+    "weapons": 0
+  }
+}

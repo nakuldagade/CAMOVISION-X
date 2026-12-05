@@ -1,0 +1,13 @@
+digraph R {
+  rankdir=LR; bgcolor="white"; nodesep=0.3; ranksep=0.4;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.15,0.1", fillcolor="#f4f6fa", color="#7a869a"];
+  edge [color="#555555", arrowsize=0.8];
+  a [label="Input image", fillcolor="#1f3a5f", fontcolor="white"];
+  b [label="Unified detector\nconf 0.25\nkeep camouflaged_human"];
+  c [label="Pad box 15%\nper side, crop"];
+  d [label="Resize 352×352\nImageNet normalise"];
+  e [label="SINet-V2\nfinest map + sigmoid"];
+  f [label="Paste back\nthreshold 0.5"];
+  g [label="Mask +\nsegmentation\nconfidence", fillcolor="#2e6fd1", fontcolor="white"];
+  a -> b -> c -> d -> e -> f -> g;
+}

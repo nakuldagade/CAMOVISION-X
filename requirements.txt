@@ -1,0 +1,19 @@
+# Core (inference + training)
+torch>=2.1
+torchvision>=0.16
+ultralytics>=8.3
+opencv-python>=4.8
+numpy>=1.24
+pillow>=10.0
+pyyaml>=6.0
+tqdm>=4.66
+matplotlib>=3.7
+
+# Fusion layer (ONNX)
+onnx>=1.15
+onnxruntime>=1.17
+
+# Only for downloading datasets (datasets/download_datasets.py)
+huggingface_hub>=0.23
+kaggle>=1.6
+roboflow>=1.1

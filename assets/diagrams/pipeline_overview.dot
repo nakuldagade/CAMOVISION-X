@@ -1,0 +1,24 @@
+digraph CamoVisionX {
+  rankdir=LR; splines=true; nodesep=0.45; ranksep=0.55; bgcolor="white";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, margin="0.18,0.12", penwidth=1.2];
+  edge [color="#555555", arrowsize=0.8, fontname="Helvetica", fontsize=10];
+
+  img  [label="Surveillance\nimage", fillcolor="#1f3a5f", fontcolor="white", color="#1f3a5f"];
+
+  subgraph cluster_train { label="Trained separately, then combined"; labeljust=l; fontname="Helvetica"; fontsize=11; color="#bbbbbb"; style="dashed,rounded";
+    weapon [label="Weapon Detection\nYOLOv8m · class: weapon", fillcolor="#fff4cc", color="#d4a800"];
+    seg    [label="Camouflaged-Human\nSegmentation\nSINet-V2 (fine-tuned)", fillcolor="#fde2e2", color="#c0392b"];
+    uni    [label="Unified Detection\nYOLOv8m · weapon +\ncamouflaged human", fillcolor="#dff3e3", color="#2e8b57"];
+  }
+
+  refine [label="Segmentation Refinement\ncrop each person box (+15%)\n→ SINet-V2 → pixel mask\n+ segmentation confidence", fillcolor="#fde2e2", color="#c0392b"];
+  fuse   [label="Fusion and ONNX Export\nfused = 0.70·detection\n+ 0.30·segmentation", fillcolor="#e3e8fd", color="#4a5fc1"];
+  out    [label="Annotated image\n+ counts: confirmed people,\nuncertain people, weapons", fillcolor="#1f3a5f", fontcolor="white", color="#1f3a5f"];
+
+  img -> uni; img -> weapon;
+  seg -> refine [style=dashed, label="weights"];
+  uni -> refine [label="person boxes"];
+  weapon -> fuse [label="weapon boxes\n(not segmented)"];
+  refine -> fuse [label="masks +\nscores"];
+  fuse -> out;
+}

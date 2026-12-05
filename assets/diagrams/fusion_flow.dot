@@ -1,0 +1,13 @@
+digraph F {
+  rankdir=LR; bgcolor="white"; nodesep=0.3; ranksep=0.4;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.15,0.1", fillcolor="#f4f6fa", color="#7a869a"];
+  edge [color="#555555", arrowsize=0.8];
+  a [label="Per person:\ndetection conf +\nsegmentation conf", fillcolor="#1f3a5f", fontcolor="white"];
+  b [label="ONNX fusion graph\n0.70·det + 0.30·seg\n(ONNX Runtime, CPU)"];
+  c [label="fused ≥ 0.50 ?", shape=diamond, fillcolor="#fff4cc", color="#d4a800"];
+  d [label="Confirmed\ngreen box + red mask", fillcolor="#dff3e3", color="#2e8b57"];
+  e [label="Uncertain\norange box", fillcolor="#ffe5cc", color="#e67e22"];
+  w [label="Weapon\nyellow box\n(own detection conf)", fillcolor="#fff4cc", color="#d4a800"];
+  o [label="Annotated image\n+ counts", fillcolor="#2e6fd1", fontcolor="white"];
+  a -> b -> c; c -> d [label="yes"]; c -> e [label="no"]; d -> o; e -> o; w -> o;
+}

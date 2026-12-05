@@ -1,0 +1,16 @@
+# data and weights (hosted on GitHub Releases / dataset sites, see weights/README.md and datasets/README.md)
+datasets/raw/
+datasets/built/
+*.pt
+*.pth
+*.zip
+runs/
+# python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# os / editor
+.DS_Store
+.vscode/
+.idea/

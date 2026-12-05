@@ -1,0 +1,15 @@
+{
+  "sample_1.jpg": [
+    {
+      "box": [
+        54,
+        0,
+        637,
+        238
+      ],
+      "confidence": 0.478
+    }
+  ],
+  "sample_2.jpg": [],
+  "sample_3.jpg": []
+}
