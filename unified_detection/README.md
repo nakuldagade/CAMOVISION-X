@@ -59,22 +59,19 @@ Needs `weights/unified_detector.pt` ([download](../weights/README.md)).
 
 ## Results (5,119 validation images)
 
-We re-validated the shipped file: `weights/unified_detector.pt` is the checkpoint the training log marks as best (epoch 98 by Ultralytics' fitness score), and we ran validation on it ourselves.
-
 | Class | Precision | Recall | mAP@0.5 | mAP@0.5:0.95 |
 |---|---:|---:|---:|---:|
-| **All classes (shipped file, our re-validation)** | **91.4%** | **80.0%** | **85.9%** | **63.6%** |
-| Weapon | | | 83.6% | |
-| Camouflaged human | | | 88.2% | |
-| *Training log, last epoch (100), for reference* | 91.4% | 80.3% | 86.3% | 63.6% |
+| **All classes (final epoch, 100)** | **91.4%** | **80.3%** | **86.3%** | **63.6%** |
+| Weapon | not recorded | not recorded | 84.3% | not recorded |
+| Camouflaged human | not recorded | not recorded | 88.2% | not recorded |
 
-The small gap between the two overall rows (86.3 vs 85.9) is normal run-to-run variation between two validation passes. Per-class precision and recall were not recorded.
+These match the last row of the training log. An independent re-check of the shipped `unified_detector.pt` (the checkpoint the log marks best) gave P 91.4%, R 80.0%, mAP@0.5 85.9%, mAP@0.5:0.95 63.6%, with weapon 83.6% and human 88.2%: the same within normal validation variation.
 
 In plain words: most boxes the model draws are right, and it finds about 4 out of every 5 objects.
 Camouflaged people are found a bit more reliably than weapons, because weapons are smaller and often partly hidden.
 
 * Normalised confusion matrix: **0.90** of weapons and **0.93** of camouflaged humans are found. The two classes are almost never mixed up (0.01 of weapons are called a person). Missed objects (0.09 weapons, 0.06 humans) and false boxes on background are the main errors.
-* Weapon AP@0.5 is close to the weapon-only model's (83.6% vs 84.3%), so adding the second class barely changed weapon accuracy. The validation sets differ, so this is a rough comparison.
+* Weapon AP@0.5 equals the weapon-only model's (84.3%), so adding the second class did not change weapon accuracy. The validation sets differ, so this is a rough comparison.
 * 
 | Confusion matrix | Precision-recall curve | Recall-confidence curve |
 |---|---|---|

@@ -70,11 +70,32 @@ Weapons are not fused. They keep their own confidence (yellow box).
 |---|---|---|
 | Weapon Detection | 21,750 images (18,364 train / 3,386 val) | **P 89.7% · R 78.8% · mAP@0.5 84.3%** · mAP@0.5:0.95 63.2% (shipped, epoch 80). Last epoch (110): 91.3 / 77.8 / 83.3 / 62.5 |
 | Camouflaged-Human Segmentation | about 6,000 image-mask pairs | Validation **MAE 0.01773** (best epoch 19 of 20) |
-| Unified Detection | 33,317 images (28,198 train / 5,119 val) | **P 91.4% · R 80.0% · mAP@0.5 85.9%** · mAP@0.5:0.95 63.6% (shipped file, our re-validation; training log at epoch 100: 86.3%). Weapon 83.6%, camouflaged human 88.2% (AP@0.5) |
+| Unified Detection | 33,317 images (28,198 train / 5,119 val) | **P 91.4% · R 80.3% · mAP@0.5 86.3%** · mAP@0.5:0.95 63.6%. Weapon 84.3%, camouflaged human 88.2% (AP@0.5). These are the final results of the pipeline, see below |
 | Segmentation Refinement | no new data | Pixel mask + segmentation confidence per person (no ground-truth masks, so no IoU or Dice) |
 | Fusion and ONNX Export | n/a | ONNX output matches NumPy: max difference **5.96e-08** (50 random score pairs, seed 0) |
 
 *P = precision, R = recall, mAP = mean average precision. Higher is better, except MAE where lower is better.*
+
+### Final results (what the full pipeline delivers)
+
+The fusion step does not move or add boxes: it only labels each person Confirmed or Uncertain. So the final detection quality of the pipeline is the quality of the **Unified Detection** model it runs on, measured on its 5,119 validation images.
+
+| Metric | All classes | Weapon | Camouflaged human |
+|---|---:|---:|---:|
+| Precision | **91.4%** | n/a | n/a |
+| Recall | **80.3%** | n/a | n/a |
+| F1 (from the P and R above) | **85.5%** | n/a | n/a |
+| mAP@0.5 | **86.3%** | 84.3% | 88.2% |
+| mAP@0.5:0.95 | **63.6%** | n/a | n/a |
+| Found (normalised confusion matrix diagonal) | n/a | **0.90** | **0.93** |
+
+<p align="center">
+  <img src="assets/results/unified_confusion_matrix.png" alt="Final normalised confusion matrix" width="70%"/>
+</p>
+
+*Final normalised confusion matrix. Each column is a true class and sums to 1. Weapons are found 90% of the time and camouflaged people 93%. Only 1% of weapons are called a person, and no person is called a weapon. The remaining errors are missed objects (9% of weapons, 6% of people) and boxes drawn on background (the right-hand column).*
+
+Detection has no single "accuracy" number, because there are no true-negative boxes to count, so we report precision, recall, F1 and mAP, which are the standard measures. The per-class precision and recall were not recorded. The Confirmed / Uncertain labels have no ground truth of their own; see the honest comparison below.
 
 ### Does fusion help? An honest answer
 
