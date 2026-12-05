@@ -2,9 +2,9 @@
 
 **Goal:** combine everything into one final answer: which weapons, which people, how sure we are about each person, and how many of each.
 
-![Final pipeline example](sample_output/sample_1_final.jpg)
+![Final pipeline example](sample_output/fusion_example.jpg)
 
-*Yellow = weapon, green = Confirmed person, orange = Uncertain person, red = person mask.*
+*Green = Confirmed person (with red mask), orange = Uncertain person, yellow = weapon. This scene has one Confirmed and three Uncertain people and no weapon.*
 
 ![Fusion flow](../assets/fusion_flow.png)
 
